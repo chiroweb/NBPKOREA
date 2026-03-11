@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제품/솔루션 | NBP KOREA</title>
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        /* ─── HERO ─── */
+        .page-hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+        }
+        .page-hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/thumbnails/producks hero.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .page-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.08) 100%);
+        }
+        .page-hero-content {
+            position: relative;
+            z-index: 2;
+            padding-bottom: 80px;
+            width: 100%;
+        }
+        .page-hero-eyebrow {
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            margin-bottom: 20px;
+            opacity: 0;
+        }
+        .page-hero-headline {
+            font-size: clamp(44px, 5.5vw, 80px);
+            font-weight: 300;
+            color: #fff;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            opacity: 0;
+        }
+        .page-hero-sub {
+            margin-top: 24px;
+            font-size: 17px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.6);
+            opacity: 0;
+        }
+        .hero-cat-btns {
+            display: flex;
+            gap: 16px;
+            margin-top: 48px;
+            flex-wrap: wrap;
+            opacity: 0;
+        }
+        .hero-cat-btn {
+            font-family: 'Pretendard Variable', Pretendard, sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.08);
+            padding: 12px 28px;
+            cursor: pointer;
+            transition: background 0.3s, border-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .hero-cat-btn:hover {
+            background: var(--color-burner-orange);
+            border-color: var(--color-burner-orange);
+        }
+
+        /* ─── STICKY TAB NAV ─── */
+        .product-tab-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--color-white);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+        }
+        .tab-nav-inner {
+            display: flex;
+            gap: 0;
+            padding: 0 120px;
+            width: 100%;
+        }
+        .tab-btn {
+            font-family: 'Pretendard Variable', Pretendard, sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-steel-gray);
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 20px 32px 18px;
+            cursor: pointer;
+            transition: color 0.3s, border-color 0.3s;
+            position: relative;
+        }
+        .tab-btn:hover { color: var(--color-charcoal-black); }
+        .tab-btn.active {
+            color: var(--color-charcoal-black);
+            border-bottom-color: var(--color-burner-orange);
+        }
+
+        /* ─── TAB CONTENT ─── */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* ─── CHAPTER HEADER ─── */
+        .chapter-header {
+            padding: 100px 120px 80px;
+            background: var(--color-white);
+        }
+        .chapter-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            margin-bottom: 16px;
+        }
+        .chapter-headline {
+            font-size: clamp(36px, 4vw, 60px);
+            font-weight: 300;
+            color: var(--color-charcoal-black);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+        .chapter-sub {
+            font-size: 17px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        /* ─── PRODUCT STICKY-SCROLL ─── */
+        .product-explorer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--color-white);
+            padding: 0 120px;
+            gap: 80px;
+        }
+        /* LEFT: sticky image */
+        .product-visual {
+            position: sticky;
+            top: 57px; /* height of tab nav */
+            height: calc(100vh - 57px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+        .product-img-stack {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: var(--color-off-white);
+            overflow: hidden;
+        }
+        .prod-img {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .prod-img.active { opacity: 1; }
+        .prod-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 32px;
+        }
+        .prod-img.cover img { object-fit: cover; padding: 0; }
+
+        /* RIGHT: scrolling product list */
+        .product-list {
+            padding: 80px 0 160px;
+        }
+        .product-entry {
+            padding: 48px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            cursor: default;
+        }
+        .product-entry:first-child { padding-top: 0; }
+        .product-entry:last-child { border-bottom: none; }
+        .product-entry.active .product-entry-name {
+            color: var(--color-charcoal-black);
+        }
+        .product-entry-model {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            margin-bottom: 10px;
+        }
+        .product-entry-name {
+            font-size: clamp(22px, 2.5vw, 32px);
+            font-weight: 300;
+            color: var(--color-charcoal-black);
+            line-height: 1.3;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+        .product-entry-desc {
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            line-height: 1.85;
+            margin-bottom: 24px;
+        }
+        /* 납품 실적 */
+        .product-refs {
+            margin-top: 20px;
+        }
+        .product-refs-label {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-steel-gray);
+            margin-bottom: 10px;
+        }
+        .product-ref-item {
+            display: flex;
+            gap: 16px;
+            align-items: baseline;
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .product-ref-item:last-child { border-bottom: none; }
+        .product-ref-company {
+            font-weight: 500;
+            color: var(--color-charcoal-black);
+            white-space: nowrap;
+        }
+
+        /* ─── SUB-CATEGORY NAV (연소탭) ─── */
+        .subcat-nav {
+            padding: 0 120px 48px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .subcat-btn {
+            font-family: 'Pretendard Variable', Pretendard, sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--color-steel-gray);
+            background: none;
+            border: 1px solid rgba(0,0,0,0.15);
+            padding: 8px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 0;
+        }
+        .subcat-btn:hover,
+        .subcat-btn.active {
+            background: var(--color-charcoal-black);
+            color: var(--color-white);
+            border-color: var(--color-charcoal-black);
+        }
+
+        /* ─── SUBCATEGORY SECTIONS (연소탭) ─── */
+        .subcat-section { display: none; }
+        .subcat-section.active { display: block; }
+
+        /* ─── APPLICATION FIELDS ─── */
+        .application-section {
+            background: var(--color-off-white);
+            padding: 80px 120px;
+        }
+        .application-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            margin-bottom: 16px;
+        }
+        .application-title {
+            font-size: clamp(24px, 2.5vw, 36px);
+            font-weight: 300;
+            color: var(--color-charcoal-black);
+            margin-bottom: 40px;
+        }
+        .application-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .application-pill {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--color-charcoal-black);
+            border: 1px solid rgba(0,0,0,0.15);
+            padding: 8px 18px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .application-pill:hover {
+            background: var(--color-charcoal-black);
+            color: var(--color-white);
+        }
+
+        /* ─── FEATURE GRID (버너 탭) ─── */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 24px;
+            margin-top: 24px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--color-charcoal-black);
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        .feature-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--color-burner-orange);
+            flex-shrink: 0;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1200px) {
+            .tab-nav-inner { padding: 0 60px; }
+            .chapter-header { padding: 80px 60px 60px; }
+            .product-explorer { padding: 0 60px; gap: 48px; }
+            .subcat-nav { padding: 0 60px 40px; }
+            .application-section { padding: 60px 60px; }
+        }
+        @media (max-width: 1024px) {
+            .tab-nav-inner { padding: 0 24px; }
+            .tab-btn { padding: 18px 16px 16px; font-size: 12px; letter-spacing: 1px; }
+            .chapter-header { padding: 60px 24px 48px; }
+            .product-explorer {
+                grid-template-columns: 1fr;
+                padding: 0 24px;
+                gap: 0;
+            }
+            .product-visual {
+                position: relative;
+                top: auto;
+                height: 300px;
+                padding: 0;
+                margin-bottom: 0;
+            }
+            .product-img-stack { aspect-ratio: 16/9; }
+            .product-list { padding: 40px 0 80px; }
+            .subcat-nav { padding: 0 24px 32px; }
+            .application-section { padding: 60px 24px; }
+        }
+        @media (max-width: 768px) {
+            .hero-cat-btns { gap: 10px; }
+            .hero-cat-btn { padding: 10px 20px; font-size: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container container">
+            <a href="/" class="nav-logo"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/loogo(2).png" alt="NBP KOREA"></a>
+            <ul class="nav-links">
+                <li><a href="/projects.html">사업분야</a></li>
+                <li><a href="/products.html" class="nav-active">제품/솔루션</a></li>
+                <li><a href="/technology.html">기술·R&D</a></li>
+                <li><a href="/about.html">회사소개</a></li>
+                <li><a href="/contact.html">고객센터</a></li>
+            </ul>
+            <div class="nav-lang">
+                <button class="lang-btn active" data-lang="ko">KO</button> /
+                <button class="lang-btn" data-lang="en">EN</button> /
+                <button class="lang-btn" data-lang="ja">JA</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="page-hero">
+            <div class="page-hero-bg"></div>
+            <div class="page-hero-overlay"></div>
+            <div class="page-hero-content container">
+                <p class="page-hero-eyebrow">제품 / 솔루션</p>
+                <h1 class="page-hero-headline">산업을 움직이는<br>기술</h1>
+                <p class="page-hero-sub">환경설비·연소설비·산업용 버너, 세 축으로 최적의 솔루션을 제공합니다</p>
+                <div class="hero-cat-btns">
+                    <a href="#products-section" class="hero-cat-btn" data-tab="env">환경설비</a>
+                    <a href="#products-section" class="hero-cat-btn" data-tab="comb">연소설비</a>
+                    <a href="#products-section" class="hero-cat-btn" data-tab="burner">산업용 버너</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- STICKY TAB NAV -->
+        <div class="product-tab-nav" id="products-section">
+            <div class="tab-nav-inner">
+                <button class="tab-btn active" data-tab="env">환경설비</button>
+                <button class="tab-btn" data-tab="comb">연소설비</button>
+                <button class="tab-btn" data-tab="burner">산업용 버너</button>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════ -->
+        <!-- TAB 1: 환경설비 -->
+        <!-- ══════════════════════════════════════════ -->
+        <div class="tab-content active" id="tab-env">
+
+            <div class="chapter-header">
+                <span class="chapter-label">Environmental Equipment</span>
+                <h2 class="chapter-headline">VOCs 및 악취,<br>99% 이상 처리</h2>
+                <p class="chapter-sub">연소식 고효율 산화 시스템으로 다양한 산업 현장의 대기환경 규제에 대응합니다. NBP KOREA의 환경설비는 반도체, 조선, 자동차, 석유화학 등 국내 주요 산업에 납품·설치되어 있습니다.</p>
+            </div>
+
+            <div class="product-explorer">
+                <!-- 좌: sticky 이미지 -->
+                <div class="product-visual">
+                    <div class="product-img-stack" id="env-img-stack">
+                        <div class="prod-img active" data-index="0">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/환경사업부/Environment Business Division/홈페이지용 CTO 렌더링-nowatermark.jpg" alt="NK-CTO">
+                        </div>
+                        <div class="prod-img" data-index="1">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/환경사업부/Business Area/홈페이지용 RTO 렌더링-nowatermark.jpg" alt="NK-RTO">
+                        </div>
+                        <div class="prod-img" data-index="2">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/환경사업부/Business Area/홈페이지용 RCO 렌더링-nowatermark.jpg" alt="NK-RCO">
+                        </div>
+                        <div class="prod-img" data-index="3">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/환경사업부/Business Area/홈페이지용 DTO 렌더링-nowatermark.jpg" alt="NK-DTO">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우: 스크롤 제품 리스트 -->
+                <div class="product-list" id="env-list">
+
+                    <div class="product-entry" data-img="0">
+                        <div class="product-entry-model">NK-CTO · 01</div>
+                        <h3 class="product-entry-name">촉매연소산화설비</h3>
+                        <p class="product-entry-desc">
+                            촉매를 이용해 VOCs를 저온에서 산화 분해합니다. 일반 열산화 방식 대비 연료 소비를 획기적으로 줄이며, NOx 발생을 최소화합니다. 도장 공정, 반도체, 필름코팅 등 저농도 VOCs 발생 공정에 최적화되어 있습니다.
+                        </p>
+                        <div class="product-refs">
+                            <div class="product-refs-label">납품 실적</div>
+                            <div class="product-ref-item">
+                                <span class="product-ref-company">현대미포조선</span>
+                                <span>선박 블록 도장 VOCs 처리 CTO 설치</span>
+                            </div>
+                            <div class="product-ref-item">
+                                <span class="product-ref-company">동양잉크</span>
+                                <span>인쇄공정 VOCs 탈취설비 납품</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-entry" data-img="1">
+                        <div class="product-entry-model">NK-RTO · 02</div>
+                        <h3 class="product-entry-name">축열연소산화설비</h3>
+                        <p class="product-entry-desc">
+                            고효율 축열 세라믹 미디어를 이용해 배기열을 95% 이상 회수합니다. 에너지 효율이 가장 높은 대용량 VOCs 처리 설비로, 석유화학·조선·자동차 도장 공정에 폭넓게 적용됩니다. NBP KOREA의 주력 환경설비입니다.
+                        </p>
+                        <div class="product-refs">
+                            <div class="product-refs-label">납품 실적</div>
+                            <div class="product-ref-item">
+                                <span class="product-ref-company">한국환경공단</span>
+                                <span>하수처리장 탈취설비 RTO 설치</span>
+                            </div>
+                            <div class="product-ref-item">
+                                <span class="product-ref-company">부산환경공단</span>
+                                <span>음식물 폐기물 처리시설 악취 제거</span>
+                            </div>
+                            <div class="product-ref-item">
+                                <span class="product-ref-company">현대중공업</span>
+                                <span>조선소 도장 VOCs 처리 RTO 400CMM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-entry" data-img="2">
+                        <div class="product-entry-model">NK-RCO · 03</div>
+                        <h3 class="product-entry-name">축열촉매연소산화설비</h3>
+                        <p class="product-entry-desc">
+                            RTO의 고효율 열회수와 CTO의 저온 촉매 기술을 결합한 하이브리드 시스템입니다. 에너지 절감과 고효율 처리를 동시에 실현하며, 중농도·변동 농도 VOCs 공정에 특히 적합합니다.
+                        </p>
+                        <div class="product-refs">
+                            <div class="product-refs-label">납품 실적</div>
+                            <div class="product-ref-item">
+                                <span class="product-ref-company">(주)신우에프에스</span>
+                                <span>식품 가공 공정 VOCs 처리</span>
+                            </div>
+                            <div class="product-ref-item">
+                                <span class="product-ref-company">경인양행</span>
+                                <span>화학 제품 제조공정 탈취설비</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-entry" data-img="3">
+                        <div class="product-entry-model">NK-DTO · 04</div>
+                        <h3 class="product-entry-name">직접연소산화설비</h3>
+                        <p class="product-entry-desc">
+                            고온 직접 연소로 유해가스를 처리하는 가장 기본적이고 안정적인 산화 시스템입니다. 고농도 VOCs 및 복잡한 성분의 악취 물질 처리에 효과적입니다. 설비 구조가 단순하여 유지보수가 용이합니다.
+                        </p>
+                        <div class="product-refs">
+                            <div class="product-refs-label">납품 실적</div>
+                            <div class="product-ref-item">
+                                <span class="product-ref-company">대전도시공사</span>
+                                <span>상수도 처리장 악취 직접연소 처리</span>
+                            </div>
+                            <div class="product-ref-item">
+                                <span class="product-ref-company">(주)명성알루미늄</span>
+                                <span>금속 제조 공정 유해가스 처리</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 적용 분야 -->
+            <div class="application-section">
+                <span class="application-label">Applications</span>
+                <h3 class="application-title">적용 산업 분야</h3>
+                <div class="application-pills">
+                    <span class="application-pill">반도체·디스플레이·LCD</span>
+                    <span class="application-pill">자동차 도장 공정</span>
+                    <span class="application-pill">조선·선박 블록 도장</span>
+                    <span class="application-pill">석유·화학 제품 제조</span>
+                    <span class="application-pill">플라스틱·합성고무 수지</span>
+                    <span class="application-pill">식품 가공·바이오</span>
+                    <span class="application-pill">인쇄·잉크 제조</span>
+                    <span class="application-pill">필름코팅·테이프 제조</span>
+                    <span class="application-pill">펄프·제지 제조</span>
+                    <span class="application-pill">금속·금형·주물</span>
+                    <span class="application-pill">섬유·피혁·목재</span>
+                    <span class="application-pill">음식물·동물성 폐기물</span>
+                    <span class="application-pill">아스콘·건설폐기물</span>
+                    <span class="application-pill">상·하수도 처리장</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════ -->
+        <!-- TAB 2: 연소설비 -->
+        <!-- ══════════════════════════════════════════ -->
+        <div class="tab-content" id="tab-comb">
+
+            <div class="chapter-header">
+                <span class="chapter-label">Combustion Equipment</span>
+                <h2 class="chapter-headline">고효율 연소,<br>에너지를 설계하다</h2>
+                <p class="chapter-sub">직화식·간접식 가스히터부터 복합식 제습기, 차량 도장 건조기까지. NBP KOREA의 연소설비는 가장 까다로운 산업 공정에서도 안정적이고 정밀한 열 제어를 실현합니다.</p>
+            </div>
+
+            <!-- 서브카테고리 네비 -->
+            <div class="subcat-nav">
+                <button class="subcat-btn active" data-subcat="direct">직화식 가스히터</button>
+                <button class="subcat-btn" data-subcat="indirect">간접식 가스히터</button>
+                <button class="subcat-btn" data-subcat="dehumid">복합식 제습기</button>
+                <button class="subcat-btn" data-subcat="dryer">차량 도장 건조기</button>
+            </div>
+
+            <!-- 직화식 가스히터 -->
+            <div class="subcat-section active" id="subcat-direct">
+                <div class="product-explorer">
+                    <div class="product-visual">
+                        <div class="product-img-stack" id="direct-img-stack">
+                            <div class="prod-img active"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/연소/1p1.png" alt="NKGH-100"></div>
+                            <div class="prod-img"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/연소/1-2.png" alt="NKGH-80"></div>
+                            <div class="prod-img"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/연소/1-3.png" alt="NKGH-60"></div>
+                            <div class="prod-img"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/연소/1-4.png" alt="NKGH-40"></div>
+                            <div class="prod-img"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/연소/1-5.png" alt="NKGH-25"></div>
+                        </div>
+                    </div>
+                    <div class="product-list" id="direct-list">
+                        <div class="product-entry" data-img="0">
+                            <div class="product-entry-model">NKGH-100 · 01</div>
+                            <h3 class="product-entry-name">직화식 가스히터<br>대용량 100만 Kcal/h</h3>
+                            <p class="product-entry-desc">NBP KOREA 직화식 가스히터의 최대 용량 모델. 대형 산업 공간의 난방 및 건조 공정에 최적화되어 있으며, 즉각적인 열공급과 높은 연소 효율을 실현합니다.</p>
+                            <div class="product-refs">
+                                <div class="product-refs-label">납품 실적</div>
+                                <div class="product-ref-item"><span class="product-ref-company">STX건설(주)</span><span>직화식가스히터 1,000,000 Kcal/h 납품·설치</span></div>
+                                <div class="product-ref-item"><span class="product-ref-company">하이에어공조(주)</span><span>직화식가스히터 400,000 Kcal/h 납품·설치</span></div>
+                            </div>
+                        </div>
+                        <div class="product-entry" data-img="1">
+                            <div class="product-entry-model">NKGH-80 · 02</div>
+                            <h3 class="product-entry-name">직화식 가스히터<br>80만 Kcal/h</h3>
+                            <p class="product-entry-desc">중대형 작업장과 물류창고, 선박 블록 작업장에 적합한 용량의 직화식 히터. 연료 효율과 유지보수 편의성을 모두 갖췄습니다.</p>
+                            <div class="product-refs">
+                                <div class="product-refs-label">납품 실적</div>
+                                <div class="product-ref-item"><span class="product-ref-company">(주)대원쇼트</span><span>직화식가스히터 80,000 Kcal/h 납품·설치</span></div>
+                            </div>
+                        </div>
+                        <div class="product-entry" data-img="2">
+                            <div class="product-entry-model">NKGH-60 · 03</div>
+                            <h3 class="product-entry-name">직화식 가스히터<br>60만 Kcal/h</h3>
+                            <p class="product-entry-desc">산업용 중형 난방 및 건조 공정에 최적화된 모델. 컴팩트한 설계로 설치 공간을 효율적으로 활용합니다.</p>
+                            <div class="product-refs">
+                                <div class="product-refs-label">납품 실적</div>
+                                <div class="product-ref-item"><span class="product-ref-company">(주)대원쇼트</span><span>직화식가스히터 60,000 Kcal/h 납품·설치</span></div>
+                            </div>
+                        </div>
+                        <div class="product-entry" data-img="3">
+                            <div class="product-entry-model">NKGH-40 · 04</div>
+                            <h3 class="product-entry-name">직화식 가스히터<br>40만 Kcal/h</h3>
+                            <p class="product-entry-desc">소~중형 작업 공간에 적합한 직화식 히터. 빠른 응답성과 정밀한 온도 제어로 생산성을 높입니다.</p>
+                            <div class="product-refs">
+                                <div class="product-refs-label">납품 실적</div>
+                                <div class="product-ref-item"><span class="product-ref-company">(주)대원쇼트</span><span>직화식가스히터 40,000 Kcal/h 납품·설치</span></div>
+                            </div>
+                        </div>
+                        <div class="product-entry" data-img="4">
+                            <div class="product-entry-model">NKGH-25 · 05</div>
+                            <h3 class="product-entry-name">직화식 가스히터<br>25만 Kcal/h</h3>
+                            <p class="product-entry-desc">소형 공간·소규모 건조 공정에 최적화된 직화식 히터. 간편한 설치와 경제적인 운영 비용이 특징입니다.</p>
+                            <div class="product-refs">
+                                <div class="product-refs-label">납품 실적</div>
+                                <div class="product-ref-item"><span class="product-ref-company">(주)세플러</span><span>직화식가스히터 250,000 Kcal/h 납품·설치</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 간접식 가스히터 -->
+            <div class="subcat-section" id="subcat-indirect">
+                <div class="product-explorer">
+                    <div class="product-visual">
+                        <div class="product-img-stack" id="indirect-img-stack">
+                            <div class="prod-img cover active"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/간접식/2-100.png" alt="NK-IDGH-100"></div>
+                            <div class="prod-img cover"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/간접식/2-80.png" alt="NK-IDGH-80"></div>
+                            <div class="prod-img cover"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/간접식/2-60.png" alt="NK-IDGH-60"></div>
+                            <div class="prod-img cover"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/간접식/2-40.png" alt="NK-IDGH-40"></div>
+                        </div>
+                    </div>
+                    <div class="product-list" id="indirect-list">
+                        <div class="product-entry" data-img="0">
+                            <div class="product-entry-model">NK-IDGH-100 · 01</div>
+                            <h3 class="product-entry-name">간접식 가스히터<br>100만 Kcal/h</h3>
+                            <p class="product-entry-desc">연소 가스가 피가열 공기와 직접 접촉하지 않는 간접 가열 방식. 청정한 열풍이 필요한 정밀 공정, 식품 건조, 도장 부스에 적합합니다.</p>
+                            <div class="product-refs">
+                                <div class="product-refs-label">납품 실적</div>
+                                <div class="product-ref-item"><span class="product-ref-company">(주)세플러</span><span>간접식가스히터 250,000 Kcal/h 납품·설치</span></div>
+                            </div>
+                        </div>
+                        <div class="product-entry" data-img="1">
+                            <div class="product-entry-model">NK-IDGH-80 · 02</div>
+                            <h3 class="product-entry-name">간접식 가스히터<br>80만 Kcal/h</h3>
+                            <p class="product-entry-desc">중대형 클린룸·도장 부스 전용 간접 가열 시스템. 연소 가스 오염 없이 정밀한 온도 제어가 가능합니다.</p>
+                            <div class="product-refs">
+                                <div class="product-refs-label">납품 실적</div>
+                                <div class="product-ref-item"><span class="product-ref-company">(주)세플러</span><span>간접식가스히터 200,000 Kcal/h 납품·설치</span></div>
+                            </div>
+                        </div>
+                        <div class="product-entry" data-img="2">
+                            <div class="product-entry-model">NK-IDGH-60 · 03</div>
+                            <h3 class="product-entry-name">간접식 가스히터<br>60만 Kcal/h</h3>
+                            <p class="product-entry-desc">중형 클린 환경 공정에 적합한 간접식 히터. 균일한 온도 분포와 낮은 유지보수 비용이 장점입니다.</p>
+                            <div class="product-refs">
+                                <div class="product-refs-label">납품 실적</div>
+                                <div class="product-ref-item"><span class="product-ref-company">(주)세플러</span><span>간접식가스히터 150,000 Kcal/h 납품·설치</span></div>
+                            </div>
+                        </div>
+                        <div class="product-entry" data-img="3">
+                            <div class="product-entry-model">NK-IDGH-40 · 04</div>
+                            <h3 class="product-entry-name">간접식 가스히터<br>40만 Kcal/h</h3>
+                            <p class="product-entry-desc">소형 정밀 공정을 위한 간접식 가스히터. 소규모 도장 부스, 식품 건조, 클린룸 난방에 최적입니다.</p>
+                            <div class="product-refs">
+                                <div class="product-refs-label">납품 실적</div>
+                                <div class="product-ref-item"><span class="product-ref-company">(주)세플러</span><span>간접식가스히터 100,000 Kcal/h 납품·설치</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 복합식 제습기 -->
+            <div class="subcat-section" id="subcat-dehumid">
+                <div class="product-explorer">
+                    <div class="product-visual">
+                        <div class="product-img-stack">
+                            <div class="prod-img active"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/humidremover.jpg" alt="복합식 제습기"></div>
+                        </div>
+                    </div>
+                    <div class="product-list">
+                        <div class="product-entry" data-img="0">
+                            <div class="product-entry-model">NK-DHUMID · 01</div>
+                            <h3 class="product-entry-name">복합식 제습기</h3>
+                            <p class="product-entry-desc">고효율 가스 연소를 이용한 복합식 제습 시스템. 습도 제어와 난방을 동시에 수행하여 결로 방지, 부식 방지, 작업 환경 개선에 효과적입니다. 도장 부스, 저장 창고, 선박 작업장에 적합합니다.</p>
+                            <div class="product-refs">
+                                <div class="product-refs-label">납품 실적</div>
+                                <div class="product-ref-item"><span class="product-ref-company">국제금속(주)</span><span>가스히터 복합제습기 250,000 Kcal/h 납품·설치</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 차량 도장 건조기 -->
+            <div class="subcat-section" id="subcat-dryer">
+                <div class="product-explorer">
+                    <div class="product-visual">
+                        <div class="product-img-stack">
+                            <div class="prod-img active"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/forcar.png" alt="차량 도장 건조기"></div>
+                        </div>
+                    </div>
+                    <div class="product-list">
+                        <div class="product-entry" data-img="0">
+                            <div class="product-entry-model">NK-DRYER · 01</div>
+                            <h3 class="product-entry-name">차량 도장 건조기</h3>
+                            <p class="product-entry-desc">자동차 도장 공정 전용 고성능 건조 시스템. 빠르고 균등한 건조로 도장 품질을 극대화하며, 에너지 효율을 높여 운영 비용을 절감합니다. 완성차 부품 도장 라인에 최적화된 설계입니다.</p>
+                            <div class="product-refs">
+                                <div class="product-refs-label">납품 실적</div>
+                                <div class="product-ref-item"><span class="product-ref-company">한일기기(주)</span><span>차량 도장 건조기 250,000 Kcal/h 납품·설치</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 적용 분야 -->
+            <div class="application-section">
+                <span class="application-label">Applications</span>
+                <h3 class="application-title">적용 산업 분야</h3>
+                <div class="application-pills">
+                    <span class="application-pill">자동차 도장 부스</span>
+                    <span class="application-pill">선박 블록 작업장·도장</span>
+                    <span class="application-pill">건축 소재 건조</span>
+                    <span class="application-pill">물류 창고 난방</span>
+                    <span class="application-pill">제철·저장창고</span>
+                    <span class="application-pill">산업용 보일러</span>
+                    <span class="application-pill">소각로</span>
+                    <span class="application-pill">건조로</span>
+                    <span class="application-pill">식품 가공 공장</span>
+                    <span class="application-pill">화학 공장</span>
+                    <span class="application-pill">섬유 산업</span>
+                    <span class="application-pill">제지 산업</span>
+                    <span class="application-pill">금속 열처리</span>
+                    <span class="application-pill">도금 공정</span>
+                    <span class="application-pill">발전소</span>
+                    <span class="application-pill">석유화학 플랜트</span>
+                    <span class="application-pill">온실 난방·곡물 건조</span>
+                    <span class="application-pill">축산 시설 난방</span>
+                    <span class="application-pill">상업용 대형 난방</span>
+                    <span class="application-pill">주거용 개별 난방</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════ -->
+        <!-- TAB 3: 산업용 버너 -->
+        <!-- ══════════════════════════════════════════ -->
+        <div class="tab-content" id="tab-burner">
+
+            <div class="chapter-header">
+                <span class="chapter-label">Industrial Burners</span>
+                <h2 class="chapter-headline">연소 기술의 정점</h2>
+                <p class="chapter-sub">내열 금속 섬유 기반의 독자 개발 표면 연소 버너. 고효율과 저NOx를 동시에 실현하며, 산업·상업·주거 분야 전반에 적용됩니다.</p>
+            </div>
+
+            <div class="product-explorer">
+                <div class="product-visual">
+                    <div class="product-img-stack" id="burner-img-stack">
+                        <div class="prod-img active"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/metal burner1.png" alt="고효율 메탈 버너"></div>
+                        <div class="prod-img"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/smallmetalburner.png" alt="소형 메탈 버너"></div>
+                    </div>
+                </div>
+                <div class="product-list" id="burner-list">
+                    <div class="product-entry" data-img="0">
+                        <div class="product-entry-model">NBP-MB · 01</div>
+                        <h3 class="product-entry-name">고효율 메탈 버너</h3>
+                        <p class="product-entry-desc">내열 금속 섬유를 니트상으로 제직한 신개념 표면 연소 버너. 섬유 특성을 활용해 다양한 형태로 가공이 가능하며, 높은 열효율과 컴팩트한 구조로 산업 전반에 적용됩니다.</p>
+                        <div class="feature-grid">
+                            <div class="feature-item"><div class="feature-dot"></div>빠른 응답성</div>
+                            <div class="feature-item"><div class="feature-dot"></div>NOx·CO 배출 저감</div>
+                            <div class="feature-item"><div class="feature-dot"></div>컴팩트한 구조</div>
+                            <div class="feature-item"><div class="feature-dot"></div>고온 상승 특성</div>
+                            <div class="feature-item"><div class="feature-dot"></div>용량 증대 효과</div>
+                            <div class="feature-item"><div class="feature-dot"></div>화염 안정성</div>
+                            <div class="feature-item"><div class="feature-dot"></div>차압·유속 증대</div>
+                            <div class="feature-item"><div class="feature-dot"></div>넓은 제어 범위</div>
+                            <div class="feature-item"><div class="feature-dot"></div>재고 비용 절감</div>
+                            <div class="feature-item"><div class="feature-dot"></div>선적 비용 절감</div>
+                        </div>
+                    </div>
+                    <div class="product-entry" data-img="1">
+                        <div class="product-entry-model">NBP-SMB · 02</div>
+                        <h3 class="product-entry-name">소형 메탈 버너</h3>
+                        <p class="product-entry-desc">소형 공간·소규모 설비에 특화된 고효율 메탈 버너. 기존 전기히터·저효율 히터를 대체하여 에너지 비용을 획기적으로 절감합니다. 스탠드형·벽걸이형 등 다양한 설치 방식을 지원합니다.</p>
+                        <div class="feature-grid">
+                            <div class="feature-item"><div class="feature-dot"></div>스탠드형 난방용</div>
+                            <div class="feature-item"><div class="feature-dot"></div>스탠드형 산업용</div>
+                            <div class="feature-item"><div class="feature-dot"></div>벽걸이형 산업용</div>
+                            <div class="feature-item"><div class="feature-dot"></div>전기히터 대체</div>
+                            <div class="feature-item"><div class="feature-dot"></div>에너지 비용 절감</div>
+                            <div class="feature-item"><div class="feature-dot"></div>간편한 설치·유지</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="application-section">
+                <span class="application-label">Applications</span>
+                <h3 class="application-title">적용 분야</h3>
+                <div class="application-pills">
+                    <span class="application-pill">산업용 보일러·소각로</span>
+                    <span class="application-pill">건조로·열처리로</span>
+                    <span class="application-pill">조선·선박 작업장</span>
+                    <span class="application-pill">자동차 도장 부스</span>
+                    <span class="application-pill">발전소·열병합 발전</span>
+                    <span class="application-pill">석유화학 플랜트</span>
+                    <span class="application-pill">대형 상업 난방</span>
+                    <span class="application-pill">온실·농업 시설</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <section class="scene contact">
+            <div class="container contact-container">
+                <h2 class="huge-headline">제품 상담을 시작하세요</h2>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form">
+                        <input type="text" placeholder="성함">
+                        <input type="email" placeholder="이메일">
+                        <textarea placeholder="관심 제품 및 문의 내용"></textarea>
+                        <button type="submit">문의하기</button>
+                    </form>
+                    <div class="contact-info">
+                        <p>전화: 031-434-6566~7</p>
+                        <p>이메일: nbpkorea@nbpkorea.co.kr</p>
+                        <p style="margin-top:16px;font-size:14px;color:var(--color-steel-gray);">경기도 안산시 단원구 엠티브이8로 22</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="./products-page.js"></script>
+</body>
+</html>

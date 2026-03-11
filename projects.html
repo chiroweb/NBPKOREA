@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사업분야 | NBP KOREA</title>
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        /* ─── PAGE HERO ─── */
+        .page-hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .page-hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/환경사업부/Business Area/홈페이지용 RTO 렌더링-nowatermark.jpg');
+            background-size: cover;
+            background-position: center;
+            transform-origin: center;
+        }
+
+        .page-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.1) 100%);
+        }
+
+        .page-hero-content {
+            position: relative;
+            z-index: 2;
+            padding-bottom: 100px;
+            width: 100%;
+        }
+
+        .page-hero-eyebrow {
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            margin-bottom: 20px;
+            opacity: 0;
+        }
+
+        .page-hero-headline {
+            font-size: clamp(40px, 5vw, 72px);
+            font-weight: 300;
+            color: #ffffff;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            opacity: 0;
+        }
+
+        .page-hero-sub {
+            margin-top: 24px;
+            font-size: 18px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.65);
+            opacity: 0;
+        }
+
+        /* ─── SECTION COMMON ─── */
+        .section-label {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            margin-bottom: 16px;
+        }
+
+        .section-headline {
+            font-size: clamp(32px, 3.5vw, 52px);
+            font-weight: 300;
+            color: var(--color-charcoal-black);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        /* ─── DIVISION SECTION ─── */
+        .division-section {
+            background: var(--color-white);
+            padding: 160px 0;
+        }
+
+        .division-section .container > .section-label,
+        .division-section .container > .section-headline {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .division-section .container > .section-headline {
+            margin-bottom: 80px;
+        }
+
+        .division-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 80px;
+        }
+
+        .division-card {
+            opacity: 0;
+            transform: translateY(60px);
+        }
+
+        .division-card-image {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .division-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            display: block;
+        }
+
+        .division-card:hover .division-card-image img {
+            transform: scale(1.04);
+        }
+
+        .division-card-body {
+            padding-top: 36px;
+        }
+
+        .division-accent {
+            width: 40px;
+            height: 2px;
+            background: var(--color-burner-orange);
+            margin-bottom: 24px;
+        }
+
+        .division-name {
+            font-size: 28px;
+            font-weight: 400;
+            color: var(--color-charcoal-black);
+            margin-bottom: 6px;
+        }
+
+        .division-name-en {
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .division-desc {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .product-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .product-pill {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: var(--color-charcoal-black);
+            border: 1px solid rgba(0,0,0,0.18);
+            border-radius: 20px;
+            padding: 6px 16px;
+        }
+
+        .division-cta {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+            padding-bottom: 2px;
+            transition: opacity 0.3s;
+        }
+
+        .division-cta:hover {
+            opacity: 0.7;
+        }
+
+        /* ─── INDUSTRY SECTION ─── */
+        .industry-section {
+            background: var(--color-off-white);
+            padding: 160px 0;
+        }
+
+        .industry-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .industry-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .industry-card {
+            background: var(--color-white);
+            opacity: 0;
+            transform: translateY(80px);
+        }
+
+        .industry-card-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+        }
+
+        .industry-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            display: block;
+        }
+
+        .industry-card:hover .industry-card-image img {
+            transform: scale(1.04);
+        }
+
+        .industry-card-content {
+            padding: 36px 36px 40px;
+        }
+
+        .industry-card-subtitle {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-steel-gray);
+            margin-bottom: 12px;
+        }
+
+        .industry-card-title {
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--color-charcoal-black);
+            margin-bottom: 16px;
+        }
+
+        .industry-card-desc {
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .industry-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .industry-tag {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(0,0,0,0.12);
+            color: var(--color-steel-gray);
+        }
+
+        /* ─── LOGO WALL ─── */
+        .logo-section {
+            background: var(--color-white);
+            padding: 120px 0;
+            overflow: hidden;
+        }
+
+        .logo-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .logo-marquee-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            overflow: hidden;
+        }
+
+        .logo-marquee-row {
+            display: flex;
+            gap: 60px;
+            width: max-content;
+        }
+
+        .logo-marquee-row.row-1 {
+            animation: marquee-left 45s linear infinite;
+        }
+
+        .logo-marquee-row.row-2 {
+            animation: marquee-right 55s linear infinite;
+        }
+
+        .logo-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        .logo-item img {
+            height: 36px;
+            width: auto;
+            max-width: 120px;
+            object-fit: contain;
+            filter: grayscale(1) opacity(0.5);
+            transition: filter 0.3s ease;
+        }
+
+        .logo-item img:hover {
+            filter: grayscale(0) opacity(1);
+        }
+
+        @keyframes marquee-left {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        @keyframes marquee-right {
+            from { transform: translateX(-50%); }
+            to { transform: translateX(0); }
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .division-grid {
+                grid-template-columns: 1fr;
+                gap: 64px;
+            }
+
+            .industry-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .division-section,
+            .industry-section {
+                padding: 100px 0;
+            }
+
+            .logo-section {
+                padding: 80px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero-sub {
+                font-size: 16px;
+            }
+
+            .industry-card-content {
+                padding: 24px 24px 28px;
+            }
+
+            .logo-item img {
+                height: 28px;
+                max-width: 90px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container container">
+            <a href="/" class="nav-logo"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/loogo(2).png" alt="NBP KOREA"></a>
+            <ul class="nav-links">
+                <li><a href="/projects.html" class="nav-active">사업분야</a></li>
+                <li><a href="/products.html">제품/솔루션</a></li>
+                <li><a href="/technology.html">기술·R&D</a></li>
+                <li><a href="/about.html">회사소개</a></li>
+                <li><a href="/contact.html">고객센터</a></li>
+            </ul>
+            <div class="nav-lang">
+                <button class="lang-btn active" data-lang="ko">KO</button> /
+                <button class="lang-btn" data-lang="en">EN</button> /
+                <button class="lang-btn" data-lang="ja">JA</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- SECTION 1: HERO -->
+        <section class="page-hero">
+            <div class="page-hero-bg"></div>
+            <div class="page-hero-overlay"></div>
+            <div class="page-hero-content container">
+                <p class="page-hero-eyebrow">사업분야</p>
+                <h1 class="page-hero-headline">산업 현장의 환경과 열을<br>설계합니다</h1>
+                <p class="page-hero-sub">환경사업부와 연소사업부, 두 축으로 국내 산업 전반을 지원합니다</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: 사업부 개요 -->
+        <section class="division-section">
+            <div class="container">
+                <p class="section-label">Business Divisions</p>
+                <h2 class="section-headline">두 개의 사업부,<br>하나의 전문성</h2>
+
+                <div class="division-grid">
+                    <!-- 환경사업부 -->
+                    <div class="division-card">
+                        <div class="division-card-image">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/환경사업부/Business Area/홈페이지용 RTO 렌더링-nowatermark.jpg" alt="환경사업부 - RTO 설비">
+                        </div>
+                        <div class="division-card-body">
+                            <div class="division-accent"></div>
+                            <h3 class="division-name">환경사업부</h3>
+                            <p class="division-name-en">Environmental Division</p>
+                            <p class="division-desc">
+                                연소식 고효율 산화 시스템으로 VOCs 및 악취 물질을 99% 이상 제거합니다. 반도체, 조선, 석유화학, 자동차 도장 등 다양한 산업 현장의 대기환경 규제에 대응하며, 지속 가능한 산업 환경을 실현합니다.
+                            </p>
+                            <div class="product-pills">
+                                <span class="product-pill">CTO</span>
+                                <span class="product-pill">RTO</span>
+                                <span class="product-pill">RCO</span>
+                                <span class="product-pill">TO</span>
+                                <span class="product-pill">DTO</span>
+                            </div>
+                            <a href="/products.html" class="division-cta">제품 보기 →</a>
+                        </div>
+                    </div>
+
+                    <!-- 연소사업부 -->
+                    <div class="division-card">
+                        <div class="division-card-image">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/연소사업부/그림3.png" alt="연소사업부 - 연소 설비">
+                        </div>
+                        <div class="division-card-body">
+                            <div class="division-accent"></div>
+                            <h3 class="division-name">연소사업부</h3>
+                            <p class="division-name-en">Combustion Division</p>
+                            <p class="division-desc">
+                                고효율 연소 기술로 에너지 소비를 최소화하고 NOx 배출을 저감합니다. 직화식·간접식 가스히터, 산업용 메탈 버너, 대형 건조 시스템을 설계·제작하여 가장 까다로운 산업 공정에서도 정밀한 열 제어를 실현합니다.
+                            </p>
+                            <div class="product-pills">
+                                <span class="product-pill">직화식 가스히터</span>
+                                <span class="product-pill">간접식 가스히터</span>
+                                <span class="product-pill">메탈 버너</span>
+                                <span class="product-pill">제습기</span>
+                                <span class="product-pill">건조 시스템</span>
+                            </div>
+                            <a href="/products.html" class="division-cta">제품 보기 →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: 적용 산업 -->
+        <section class="industry-section">
+            <div class="container">
+                <div class="industry-header">
+                    <p class="section-label">Industry Applications</p>
+                    <h2 class="section-headline">산업 현장에서 증명합니다</h2>
+                </div>
+
+                <div class="industry-grid">
+                    <!-- 조선 산업 -->
+                    <div class="industry-card">
+                        <div class="industry-card-image">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/assets/industry1.png" alt="조선 산업">
+                        </div>
+                        <div class="industry-card-content">
+                            <p class="industry-card-subtitle">Shipbuilding</p>
+                            <h3 class="industry-card-title">조선 산업</h3>
+                            <p class="industry-card-desc">
+                                한화오션, 현대중공업, HD현대미포 등 국내 대표 조선소에 선박 블록 도장건조기, 가열 설비, VOCs 처리 시스템을 공급합니다. 선박 도장 공정의 건조 효율을 극대화하고 작업장 환경 규제를 충족합니다.
+                            </p>
+                            <div class="industry-tags">
+                                <span class="industry-tag">환경사업부</span>
+                                <span class="industry-tag">연소사업부</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 자동차 산업 -->
+                    <div class="industry-card">
+                        <div class="industry-card-image">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/assets/industry2.png" alt="자동차 산업">
+                        </div>
+                        <div class="industry-card-content">
+                            <p class="industry-card-subtitle">Automotive</p>
+                            <h3 class="industry-card-title">자동차 산업</h3>
+                            <p class="industry-card-desc">
+                                자동차 도장 공정에 최적화된 고성능 건조 시스템과 VOCs 처리 설비를 설계합니다. 정밀한 온도 제어와 대기환경 규제 대응을 동시에 실현하여 BMW, 벤츠, 아우디 등 글로벌 완성차 브랜드를 지원합니다.
+                            </p>
+                            <div class="industry-tags">
+                                <span class="industry-tag">환경사업부</span>
+                                <span class="industry-tag">연소사업부</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 중공업·화학 -->
+                    <div class="industry-card">
+                        <div class="industry-card-image">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/assets/industry3.png" alt="중공업·화학">
+                        </div>
+                        <div class="industry-card-content">
+                            <p class="industry-card-subtitle">Heavy Industry & Chemical</p>
+                            <h3 class="industry-card-title">중공업·화학</h3>
+                            <p class="industry-card-desc">
+                                석유화학, 반도체, 디스플레이, 제철 등 대규모 공정에서 발생하는 유해가스를 고효율 산화 시스템으로 처리합니다. 필름코팅, 인쇄, 합성수지 등 다양한 VOCs 발생 공정에 맞춤 설계를 제공합니다.
+                            </p>
+                            <div class="industry-tags">
+                                <span class="industry-tag">환경사업부</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 환경·악취 처리 -->
+                    <div class="industry-card">
+                        <div class="industry-card-image">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/assets/industry4.png" alt="환경·악취 처리">
+                        </div>
+                        <div class="industry-card-content">
+                            <p class="industry-card-subtitle">Environmental & Odor Treatment</p>
+                            <h3 class="industry-card-title">환경·악취 처리</h3>
+                            <p class="industry-card-desc">
+                                상·하수 처리장, 음식물 폐기물 시설, 아스콘 공장 등에서 발생하는 악취와 VOCs를 RTO·CTO 시스템으로 99% 이상 제거합니다. 한국환경공단, 부산환경공단 등 공공기관에도 설비를 납품합니다.
+                            </p>
+                            <div class="industry-tags">
+                                <span class="industry-tag">환경사업부</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: 주요 거래처 -->
+        <section class="logo-section">
+            <div class="logo-header container">
+                <p class="section-label">Trusted By</p>
+                <h2 class="section-headline">국내 주요 산업 현장의 파트너</h2>
+            </div>
+
+            <div class="logo-marquee-wrapper">
+                <!-- Row 1 -->
+                <div class="logo-marquee-row row-1">
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한화오션.png" alt="한화오션"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대중공업.png" alt="현대중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/삼성중공업.png" alt="삼성중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한국조선해양.png" alt="한국조선해양"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대미포조선.jpg" alt="현대미포조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대삼호중공업.jpg" alt="현대삼호중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/posco.png" alt="POSCO"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/동국제강.png" alt="동국제강"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/두산.png" alt="두산"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/bmw.png" alt="BMW"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/benz.png" alt="벤츠"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/audi.png" alt="아우디"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/kia.png" alt="KIA"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/volvo.png" alt="VOLVO"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한진중공업.jpg" alt="한진중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/hj중공업.png" alt="HJ중공업"></div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한화오션.png" alt="한화오션"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대중공업.png" alt="현대중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/삼성중공업.png" alt="삼성중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한국조선해양.png" alt="한국조선해양"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대미포조선.jpg" alt="현대미포조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대삼호중공업.jpg" alt="현대삼호중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/posco.png" alt="POSCO"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/동국제강.png" alt="동국제강"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/두산.png" alt="두산"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/bmw.png" alt="BMW"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/benz.png" alt="벤츠"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/audi.png" alt="아우디"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/kia.png" alt="KIA"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/volvo.png" alt="VOLVO"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한진중공업.jpg" alt="한진중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/hj중공업.png" alt="HJ중공업"></div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="logo-marquee-row row-2">
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/농협목우촌.png" alt="농협목우촌"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/이디야커피.jpg" alt="이디야커피"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한국환경공단.jpg" alt="한국환경공단"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/부산환경공단.jpg" alt="부산환경공단"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/대전도시공사.png" alt="대전도시공사"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대인프라코어.png" alt="현대인프라코어"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대스틸산업.png" alt="현대스틸산업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/hsg성동조선.png" alt="HSG성동조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/케이조선.png" alt="케이조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/대선조선.jpg" alt="대선조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/sk오션플랜트.png" alt="SK오션플랜트"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/동부건설.png" alt="동부건설"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/대보건설.png" alt="대보건설"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/STX Construction CI.jpg" alt="STX건설"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/신성엔지니어링.png" alt="신성엔지니어링"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/경인양행.png" alt="경인양행"></div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/농협목우촌.png" alt="농협목우촌"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/이디야커피.jpg" alt="이디야커피"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한국환경공단.jpg" alt="한국환경공단"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/부산환경공단.jpg" alt="부산환경공단"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/대전도시공사.png" alt="대전도시공사"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대인프라코어.png" alt="현대인프라코어"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대스틸산업.png" alt="현대스틸산업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/hsg성동조선.png" alt="HSG성동조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/케이조선.png" alt="케이조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/대선조선.jpg" alt="대선조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/sk오션플랜트.png" alt="SK오션플랜트"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/동부건설.png" alt="동부건설"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/대보건설.png" alt="대보건설"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/STX Construction CI.jpg" alt="STX건설"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/신성엔지니어링.png" alt="신성엔지니어링"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/경인양행.png" alt="경인양행"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: CTA -->
+        <section class="scene contact">
+            <div class="container contact-container">
+                <h2 class="huge-headline">프로젝트를 시작하세요</h2>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form">
+                        <input type="text" placeholder="성함">
+                        <input type="email" placeholder="이메일">
+                        <textarea placeholder="문의 내용"></textarea>
+                        <button type="submit">문의하기</button>
+                    </form>
+                    <div class="contact-info">
+                        <p>전화: 031-434-6566~7</p>
+                        <p>이메일: nbpkorea@nbpkorea.co.kr</p>
+                        <p style="margin-top: 16px; font-size: 14px; color: var(--color-steel-gray);">경기도 안산시 단원구 엠티브이8로 22</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="./projects-page.js"></script>
+</body>
+
+</html>

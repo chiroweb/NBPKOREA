@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회사소개 | NBP KOREA</title>
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        /* ─── PAGE HERO ─── */
+        .page-hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+        }
+        .page-hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/building.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .page-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.08) 100%);
+        }
+        .page-hero-content {
+            position: relative;
+            z-index: 2;
+            padding-bottom: 100px;
+            width: 100%;
+        }
+        .page-hero-eyebrow {
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            margin-bottom: 20px;
+            opacity: 0;
+        }
+        .page-hero-headline {
+            font-size: clamp(36px, 4.5vw, 68px);
+            font-weight: 300;
+            color: #ffffff;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            opacity: 0;
+        }
+        .page-hero-sub {
+            margin-top: 24px;
+            font-size: 18px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.65);
+            opacity: 0;
+        }
+
+        /* ─── SECTION COMMON ─── */
+        .section-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            margin-bottom: 16px;
+        }
+        .section-headline {
+            font-size: clamp(32px, 3.5vw, 52px);
+            font-weight: 300;
+            color: var(--color-charcoal-black);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        /* ─── IMPACT NUMBERS ─── */
+        .impact-section {
+            background: var(--color-white);
+            padding: 120px 0;
+        }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+        .impact-item {
+            padding: 60px 48px;
+            border-right: 1px solid rgba(0,0,0,0.08);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .impact-item:last-child { border-right: none; }
+        .impact-number {
+            font-size: clamp(48px, 5vw, 76px);
+            font-weight: 300;
+            color: var(--color-charcoal-black);
+            line-height: 1;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+        }
+        .impact-number span {
+            color: var(--color-burner-orange);
+        }
+        .impact-label {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--color-steel-gray);
+            letter-spacing: 0.5px;
+        }
+
+        /* ─── CEO MESSAGE ─── */
+        .ceo-section {
+            background: var(--color-off-white);
+            padding: 160px 0;
+        }
+        .ceo-grid {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 80px;
+            align-items: start;
+        }
+        .ceo-photo-wrap {
+            position: relative;
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+        .ceo-photo-wrap img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+        }
+        .ceo-body {
+            opacity: 0;
+            transform: translateX(40px);
+        }
+        .ceo-greeting {
+            font-size: clamp(20px, 2vw, 28px);
+            font-weight: 400;
+            color: var(--color-charcoal-black);
+            line-height: 1.5;
+            margin-bottom: 36px;
+        }
+        .ceo-text {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            line-height: 2;
+            margin-bottom: 18px;
+        }
+        .ceo-motto {
+            display: flex;
+            gap: 24px;
+            margin: 36px 0;
+            padding: 28px 0;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        .ceo-motto-item {
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--color-charcoal-black);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ceo-motto-item::before {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--color-burner-orange);
+        }
+        .ceo-signature {
+            margin-top: 36px;
+            text-align: right;
+        }
+        .ceo-signature p {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--color-charcoal-black);
+        }
+        .ceo-signature strong {
+            font-weight: 500;
+        }
+
+        /* ─── HISTORY (가로 스크롤) ─── */
+        .history-scene {
+            position: relative;
+            height: 400vh;
+            background: var(--color-white);
+        }
+        .history-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .history-header {
+            padding: 0 120px;
+            margin-bottom: 60px;
+            flex-shrink: 0;
+        }
+        .history-track-wrap {
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .history-track {
+            display: flex;
+            gap: 0;
+            will-change: transform;
+        }
+        .history-card {
+            flex-shrink: 0;
+            width: 360px;
+            padding: 48px 48px 48px 0;
+            position: relative;
+        }
+        .history-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: calc(100% - 48px);
+            height: 1px;
+            background: rgba(0,0,0,0.15);
+        }
+        .history-card::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--color-off-white);
+            border: 2px solid rgba(0,0,0,0.2);
+            transition: border-color 0.3s, background 0.3s;
+        }
+        .history-card.active::after {
+            background: var(--color-burner-orange);
+            border-color: var(--color-burner-orange);
+        }
+        .history-year {
+            font-size: clamp(36px, 4vw, 56px);
+            font-weight: 300;
+            color: rgba(0,0,0,0.08);
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+        .history-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-charcoal-black);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        .history-desc {
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            line-height: 1.7;
+        }
+        /* first card padding-left */
+        .history-track .history-card:first-child {
+            padding-left: 120px;
+            width: 480px;
+        }
+        .history-track .history-card:first-child::before {
+            left: 120px;
+            width: calc(100% - 120px - 48px);
+        }
+        .history-track .history-card:first-child::after {
+            left: 120px;
+        }
+
+        /* ─── PATENTS ─── */
+        .patents-section {
+            background: var(--color-off-white);
+            padding: 160px 0;
+        }
+        .patents-header {
+            margin-bottom: 80px;
+        }
+        .patents-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.08);
+            margin-bottom: 32px;
+        }
+        .patent-card {
+            background: var(--color-off-white);
+            padding: 36px 32px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: background 0.3s;
+        }
+        .patent-card:hover { background: var(--color-white); }
+        .patent-num {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--color-burner-orange);
+            margin-bottom: 12px;
+        }
+        .patent-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-charcoal-black);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        .patent-number-label {
+            font-size: 12px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            margin-bottom: 10px;
+            font-family: monospace;
+        }
+        .patent-summary {
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            line-height: 1.7;
+        }
+        .patent-card.hidden { display: none; }
+        .patents-toggle {
+            display: block;
+            margin: 0 auto;
+            background: none;
+            border: 1px solid var(--color-charcoal-black);
+            color: var(--color-charcoal-black);
+            font-family: 'Pretendard Variable', Pretendard, sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 16px 40px;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+        .patents-toggle:hover {
+            background: var(--color-charcoal-black);
+            color: var(--color-white);
+        }
+
+        /* ─── LOGO WALL ─── */
+        .logo-section {
+            background: var(--color-white);
+            padding: 120px 0;
+            overflow: hidden;
+        }
+        .logo-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        .logo-marquee-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            overflow: hidden;
+        }
+        .logo-marquee-row {
+            display: flex;
+            gap: 60px;
+            width: max-content;
+        }
+        .logo-marquee-row.row-1 { animation: marquee-left 45s linear infinite; }
+        .logo-marquee-row.row-2 { animation: marquee-right 55s linear infinite; }
+        .logo-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+            flex-shrink: 0;
+        }
+        .logo-item img {
+            height: 36px;
+            width: auto;
+            max-width: 120px;
+            object-fit: contain;
+            filter: grayscale(1) opacity(0.5);
+            transition: filter 0.3s ease;
+        }
+        .logo-item img:hover { filter: grayscale(0) opacity(1); }
+        @keyframes marquee-left {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        @keyframes marquee-right {
+            from { transform: translateX(-50%); }
+            to { transform: translateX(0); }
+        }
+
+        /* ─── DIRECTIONS ─── */
+        .directions-section {
+            background: var(--color-off-white);
+            padding: 160px 0;
+        }
+        .directions-header { margin-bottom: 64px; }
+        .directions-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .map-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: #e0e0e0;
+            opacity: 0;
+        }
+        .map-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+        .directions-info {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        .info-item {
+            margin-bottom: 36px;
+        }
+        .info-label {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            margin-bottom: 8px;
+        }
+        .info-value {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--color-charcoal-black);
+            line-height: 1.7;
+        }
+        .info-note {
+            margin-top: 36px;
+            padding: 20px 24px;
+            border-left: 2px solid var(--color-burner-orange);
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            line-height: 1.7;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1200px) {
+            .patents-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 1024px) {
+            .impact-grid { grid-template-columns: repeat(2, 1fr); }
+            .impact-item:nth-child(2) { border-right: none; }
+            .impact-item:nth-child(3) { border-top: 1px solid rgba(0,0,0,0.08); }
+            .impact-item:nth-child(4) { border-top: 1px solid rgba(0,0,0,0.08); border-right: none; }
+            .ceo-grid { grid-template-columns: 1fr; }
+            .ceo-photo-wrap { max-width: 360px; }
+            .history-header { padding: 0 40px; }
+            .history-track .history-card:first-child { padding-left: 40px; width: 360px; }
+            .history-track .history-card:first-child::before { left: 40px; }
+            .history-track .history-card:first-child::after { left: 40px; }
+            .directions-grid { grid-template-columns: 1fr; }
+            .patents-grid { grid-template-columns: 1fr; }
+            .ceo-section, .patents-section, .directions-section { padding: 100px 0; }
+        }
+        @media (max-width: 768px) {
+            .impact-item { padding: 40px 28px; }
+            .ceo-motto { flex-direction: column; gap: 16px; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container container">
+            <a href="/" class="nav-logo"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/loogo(2).png" alt="NBP KOREA"></a>
+            <ul class="nav-links">
+                <li><a href="/projects.html">사업분야</a></li>
+                <li><a href="/products.html">제품/솔루션</a></li>
+                <li><a href="/technology.html">기술·R&D</a></li>
+                <li><a href="/about.html" class="nav-active">회사소개</a></li>
+                <li><a href="/contact.html">고객센터</a></li>
+            </ul>
+            <div class="nav-lang">
+                <button class="lang-btn active" data-lang="ko">KO</button> /
+                <button class="lang-btn" data-lang="en">EN</button> /
+                <button class="lang-btn" data-lang="ja">JA</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- SECTION 1: HERO -->
+        <section class="page-hero">
+            <div class="page-hero-bg"></div>
+            <div class="page-hero-overlay"></div>
+            <div class="page-hero-content container">
+                <p class="page-hero-eyebrow">회사소개</p>
+                <h1 class="page-hero-headline">신뢰와 기술력으로<br>산업의 미래를 설계합니다</h1>
+                <p class="page-hero-sub">2006년 설립 이래, 에너지 절감 환경·연소 설비의 선두주자</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: IMPACT NUMBERS -->
+        <section class="impact-section">
+            <div class="container">
+                <div class="impact-grid">
+                    <div class="impact-item">
+                        <div class="impact-number"><span class="count" data-target="20">0</span>년<span>+</span></div>
+                        <div class="impact-label">설립 이래 업력</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number"><span class="count" data-target="19">0</span>건</div>
+                        <div class="impact-label">등록 특허 기술</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number"><span class="count" data-target="80">0</span><span>+</span></div>
+                        <div class="impact-label">주요 거래처</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number"><span class="count" data-target="8">0</span>회</div>
+                        <div class="impact-label">정부 및 기관 수상</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: CEO MESSAGE -->
+        <section class="ceo-section">
+            <div class="container">
+                <div class="ceo-grid">
+                    <div class="ceo-photo-wrap">
+                        <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/CEO.jpeg" alt="NBP KOREA 대표이사 최혁순">
+                    </div>
+                    <div class="ceo-body">
+                        <span class="section-label">CEO Message</span>
+                        <h2 class="ceo-greeting">
+                            고객여러분 안녕하십니까?<br>
+                            NBP KOREA 홈페이지를 방문해주신<br>
+                            여러분께 감사드립니다.
+                        </h2>
+                        <p class="ceo-text">
+                            NBP KOREA는 <strong style="font-weight:500; color:var(--color-charcoal-black)">신뢰, 도전, 열정</strong>을 사훈으로, 고효율 버너, 연소장치, 선박과 자동차 등 산업용 직화식 가스 히터를 전문으로 공급하는 업체로서 귀사의 에너지 절감 및 생산성 향상에 도움을 드리고 있습니다.
+                        </p>
+                        <p class="ceo-text">
+                            NBP KOREA는 에너지 절감 연소 설비업체의 선두주자로서 에너지 다변화에 따라 고효율 버너 개발을 위한 적극적인 투자와 활발한 연구를 진행하고 있으며, 미래 연소설비산업의 발전을 위하여 힘차게 매진하고 있습니다.
+                        </p>
+                        <p class="ceo-text">
+                            앞으로도 최고의 품질과 서비스 제공을 위해 노력할 것을 저를 비롯한 모든 임직원이 한마음으로 약속드립니다. 고객여러분의 변함없는 관심과 격려 부탁드리며, 여러분의 가정에 건강과 행운이 가득하길 기원합니다.
+                        </p>
+                        <div class="ceo-motto">
+                            <div class="ceo-motto-item">신뢰</div>
+                            <div class="ceo-motto-item">도전</div>
+                            <div class="ceo-motto-item">열정</div>
+                        </div>
+                        <div class="ceo-signature">
+                            <p>NBP KOREA 대표이사 <strong>최혁순</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: HISTORY (가로 스크롤) -->
+        <section class="history-scene">
+            <div class="history-sticky">
+                <div class="history-header">
+                    <span class="section-label">History</span>
+                    <h2 class="section-headline">걸어온 길</h2>
+                </div>
+                <div class="history-track-wrap">
+                    <div class="history-track">
+                        <div class="history-card active">
+                            <div class="history-year">2006</div>
+                            <div class="history-title">엔비피코리아(NBP KOREA) 설립</div>
+                            <div class="history-desc">05월 엔비피(NBP ITALY) 한국 대리점 협약 체결</div>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-year">2007</div>
+                            <div class="history-title">MIDCO INTERNATIONAL U.S.A 한국 독점 Agency 협약</div>
+                            <div class="history-desc">08월 미국 저NOx 버너 기술 전문사와 독점 협약</div>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-year">2008</div>
+                            <div class="history-title">ISO 9001 · ISO 14001 인증</div>
+                            <div class="history-desc">08월 품질경영 및 환경경영시스템 국제 인증 획득</div>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-year">2009</div>
+                            <div class="history-title">기술표준원장상 수상</div>
+                            <div class="history-desc">09월 산학협력 기술대전 기술표준원장상 수상</div>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-year">2010</div>
+                            <div class="history-title">기술혁신형 중소기업(INNO-BIZ) 인증</div>
+                            <div class="history-desc">06월 중소벤처기업부 INNO-BIZ 인증</div>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-year">2013</div>
+                            <div class="history-title">ECOSTAR Turkey 한국 독점 Agency 협약</div>
+                            <div class="history-desc">03월 터키 연소 솔루션 전문사와 독점 협약</div>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-year">2014</div>
+                            <div class="history-title">산업통상자원부장관상 수상</div>
+                            <div class="history-desc">10월 대한민국 신지식경영 대상 수상<br>11월 환경에너지 대상 기술부문</div>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-year">2016</div>
+                            <div class="history-title">대한민국 기업대상 기술혁신부문 대상</div>
+                            <div class="history-desc">12월 기술혁신 분야 대한민국 기업대상 수상</div>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-year">2018</div>
+                            <div class="history-title">신사옥 이전</div>
+                            <div class="history-desc">11월 경기도 안산시 단원구 엠티브이8로 22 이전</div>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-year">2019</div>
+                            <div class="history-title">가스용품제조사업 허가 · 상하이 전시회 참가</div>
+                            <div class="history-desc">08월 안산시 허가 취득<br>10월 Shanghai Hotelex 참가</div>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-year">2020</div>
+                            <div class="history-title">부총리겸 교육부장관 표창장 수상</div>
+                            <div class="history-desc">12월 표창장 수상 및 뿌리기술 전문기업 지정</div>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-year">2021</div>
+                            <div class="history-title">제20회 서울카페쇼 참가</div>
+                            <div class="history-desc">11월 코엑스 서울카페쇼 참가</div>
+                        </div>
+                        <div class="history-card">
+                            <div class="history-year">2022</div>
+                            <div class="history-title">KOITA 기업부설연구소 설립 인증</div>
+                            <div class="history-desc">01월 한국산업기술진흥협회 기업부설연구소 인증</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: PATENTS -->
+        <section class="patents-section">
+            <div class="container">
+                <div class="patents-header">
+                    <span class="section-label">Patents</span>
+                    <h2 class="section-headline">19건의 등록 특허</h2>
+                </div>
+                <div class="patents-grid">
+                    <div class="patent-card">
+                        <div class="patent-num">Patent 01</div>
+                        <div class="patent-name">유해 가스 재연소 장치 (음식점용 제연기)</div>
+                        <div class="patent-number-label">특허 제10-1727627호</div>
+                        <div class="patent-summary">음식점에서 발생하는 유해가스를 재연소하여 처리하는 친환경 제연 장치</div>
+                    </div>
+                    <div class="patent-card">
+                        <div class="patent-num">Patent 02</div>
+                        <div class="patent-name">버너용 혼합가스의 비례 제어 장치</div>
+                        <div class="patent-number-label">특허 제10-0960100호</div>
+                        <div class="patent-summary">버너의 연소 효율을 극대화하기 위한 혼합가스 비례 제어 기술</div>
+                    </div>
+                    <div class="patent-card">
+                        <div class="patent-num">Patent 03</div>
+                        <div class="patent-name">버너 열화 방지 장치</div>
+                        <div class="patent-number-label">특허 제10-0820254호</div>
+                        <div class="patent-summary">버너의 열화를 방지하여 수명을 연장시키는 보호 장치</div>
+                    </div>
+                    <div class="patent-card">
+                        <div class="patent-num">Patent 04</div>
+                        <div class="patent-name">버너의 내부 지지 구조</div>
+                        <div class="patent-number-label">특허 제10-0944948호</div>
+                        <div class="patent-summary">버너 내부의 안정적인 지지 구조로 연소 성능 향상</div>
+                    </div>
+                    <div class="patent-card">
+                        <div class="patent-num">Patent 05</div>
+                        <div class="patent-name">에어월을 이용한 난방 장치</div>
+                        <div class="patent-number-label">특허 제10-1576930호</div>
+                        <div class="patent-summary">에어월 기술 활용 고효율 난방 시스템</div>
+                    </div>
+                    <div class="patent-card">
+                        <div class="patent-num">Patent 06</div>
+                        <div class="patent-name">배기 가스 재연소 히팅 장치</div>
+                        <div class="patent-number-label">특허 제10-1525155호</div>
+                        <div class="patent-summary">배기가스를 재연소하여 열에너지로 활용하는 친환경 히팅 장치</div>
+                    </div>
+                    <!-- 더보기 후 표시될 특허들 -->
+                    <div class="patent-card hidden">
+                        <div class="patent-num">Patent 07</div>
+                        <div class="patent-name">간접식 열풍 건조 장치</div>
+                        <div class="patent-number-label">특허 제10-1352476호</div>
+                        <div class="patent-summary">간접 가열 방식의 고효율 열풍 건조 시스템</div>
+                    </div>
+                    <div class="patent-card hidden">
+                        <div class="patent-num">Patent 08</div>
+                        <div class="patent-name">고효율 직화식 건조기</div>
+                        <div class="patent-number-label">특허 제10-0819492호</div>
+                        <div class="patent-summary">직접 연소 방식의 고효율 건조 장치</div>
+                    </div>
+                    <div class="patent-card hidden">
+                        <div class="patent-num">Patent 09</div>
+                        <div class="patent-name">유해 가스 재연소 장치 (경기과학기술대 공동)</div>
+                        <div class="patent-number-label">특허 제10-2365202호</div>
+                        <div class="patent-summary">경기과학기술대학교와 공동 개발한 유해가스 재연소 처리 장치</div>
+                    </div>
+                    <div class="patent-card hidden">
+                        <div class="patent-num">Patent 10</div>
+                        <div class="patent-name">직접 연소에 의한 축열 촉매 산화 시스템</div>
+                        <div class="patent-number-label">특허 제10-2063953호</div>
+                        <div class="patent-summary">직접 연소와 축열 촉매를 결합한 산화 처리 시스템</div>
+                    </div>
+                    <div class="patent-card hidden">
+                        <div class="patent-num">Patent 11</div>
+                        <div class="patent-name">직화식 에어히터의 연소 챔버</div>
+                        <div class="patent-number-label">특허 제10-0902088호</div>
+                        <div class="patent-summary">직화식 에어히터 최적화 연소 챔버 설계</div>
+                    </div>
+                    <div class="patent-card hidden">
+                        <div class="patent-num">Patent 12</div>
+                        <div class="patent-name">직화식 버너 유닛</div>
+                        <div class="patent-number-label">특허 제10-0960102호</div>
+                        <div class="patent-summary">고성능 직화식 버너 핵심 유닛 기술</div>
+                    </div>
+                    <div class="patent-card hidden">
+                        <div class="patent-num">Patent 13</div>
+                        <div class="patent-name">직화식 선박용 도장 건조기</div>
+                        <div class="patent-number-label">특허 제10-0872804호</div>
+                        <div class="patent-summary">선박 건조 현장에 특화된 직화식 도장 건조 시스템</div>
+                    </div>
+                    <div class="patent-card hidden">
+                        <div class="patent-num">Patent 14</div>
+                        <div class="patent-name">직접 연소에 의한 축열 촉매 모듈형 산화 시스템</div>
+                        <div class="patent-number-label">특허 제10-2063954호</div>
+                        <div class="patent-summary">모듈형 설계의 축열 촉매 산화 처리 시스템</div>
+                    </div>
+                    <div class="patent-card hidden">
+                        <div class="patent-num">Patent 15</div>
+                        <div class="patent-name">폐유 버너</div>
+                        <div class="patent-number-label">특허 제10-1084102호</div>
+                        <div class="patent-summary">폐유를 연료로 활용하는 친환경 버너</div>
+                    </div>
+                    <div class="patent-card hidden">
+                        <div class="patent-num">Patent 16</div>
+                        <div class="patent-name">유해 가스 재연소 장치 (제연기)</div>
+                        <div class="patent-number-label">특허 제10-1727631호</div>
+                        <div class="patent-summary">산업 현장 유해가스 재연소 처리 제연 장치</div>
+                    </div>
+                    <div class="patent-card hidden">
+                        <div class="patent-num">Patent 17</div>
+                        <div class="patent-name">가스 튀김기</div>
+                        <div class="patent-number-label">특허 제10-0982908호</div>
+                        <div class="patent-summary">안전하고 효율적인 가스 연소 방식의 튀김기 장치</div>
+                    </div>
+                    <div class="patent-card hidden">
+                        <div class="patent-num">Patent 18</div>
+                        <div class="patent-name">금형 냉각 구조 유로 내의 녹 제거 장치 및 방법</div>
+                        <div class="patent-number-label">특허 제10-1027692호</div>
+                        <div class="patent-summary">금형 냉각 시스템 유로 내 녹 제거 장치</div>
+                    </div>
+                    <div class="patent-card hidden">
+                        <div class="patent-num">Patent 19</div>
+                        <div class="patent-name">직화식 버너 장치</div>
+                        <div class="patent-number-label">특허 제10-1167941호</div>
+                        <div class="patent-summary">고효율 직화식 버너의 핵심 기술</div>
+                    </div>
+                </div>
+                <button class="patents-toggle" id="patentsToggle">더보기 +</button>
+            </div>
+        </section>
+
+        <!-- SECTION 6: 거래처 로고 -->
+        <section class="logo-section">
+            <div class="logo-header container">
+                <span class="section-label" style="display:block; text-align:center;">Our Clients</span>
+                <h2 class="section-headline" style="text-align:center;">다양한 산업 분야의<br>선두 기업들이 함께합니다</h2>
+            </div>
+            <div class="logo-marquee-wrapper">
+                <div class="logo-marquee-row row-1">
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한화오션.png" alt="한화오션"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대중공업.png" alt="현대중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/삼성중공업.png" alt="삼성중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한국조선해양.png" alt="한국조선해양"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대미포조선.jpg" alt="현대미포조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대삼호중공업.jpg" alt="현대삼호중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/posco.png" alt="POSCO"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/동국제강.png" alt="동국제강"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/두산.png" alt="두산"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/bmw.png" alt="BMW"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/benz.png" alt="벤츠"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/audi.png" alt="아우디"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/kia.png" alt="KIA"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/volvo.png" alt="VOLVO"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한진중공업.jpg" alt="한진중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/hj중공업.png" alt="HJ중공업"></div>
+                    <!-- duplicate -->
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한화오션.png" alt="한화오션"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대중공업.png" alt="현대중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/삼성중공업.png" alt="삼성중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한국조선해양.png" alt="한국조선해양"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대미포조선.jpg" alt="현대미포조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대삼호중공업.jpg" alt="현대삼호중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/posco.png" alt="POSCO"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/동국제강.png" alt="동국제강"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/두산.png" alt="두산"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/bmw.png" alt="BMW"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/benz.png" alt="벤츠"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/audi.png" alt="아우디"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/kia.png" alt="KIA"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/volvo.png" alt="VOLVO"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한진중공업.jpg" alt="한진중공업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/hj중공업.png" alt="HJ중공업"></div>
+                </div>
+                <div class="logo-marquee-row row-2">
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/농협목우촌.png" alt="농협목우촌"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/이디야커피.jpg" alt="이디야커피"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한국환경공단.jpg" alt="한국환경공단"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/부산환경공단.jpg" alt="부산환경공단"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/대전도시공사.png" alt="대전도시공사"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대인프라코어.png" alt="현대인프라코어"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대스틸산업.png" alt="현대스틸산업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/hsg성동조선.png" alt="HSG성동조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/케이조선.png" alt="케이조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/sk오션플랜트.png" alt="SK오션플랜트"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/동부건설.png" alt="동부건설"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/대보건설.png" alt="대보건설"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/STX Construction CI.jpg" alt="STX건설"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/신성엔지니어링.png" alt="신성엔지니어링"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/경인양행.png" alt="경인양행"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/ECOSTAR_vektorel_logo.png" alt="ECOSTAR"></div>
+                    <!-- duplicate -->
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/농협목우촌.png" alt="농협목우촌"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/이디야커피.jpg" alt="이디야커피"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/한국환경공단.jpg" alt="한국환경공단"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/부산환경공단.jpg" alt="부산환경공단"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/대전도시공사.png" alt="대전도시공사"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대인프라코어.png" alt="현대인프라코어"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/현대스틸산업.png" alt="현대스틸산업"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/hsg성동조선.png" alt="HSG성동조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/케이조선.png" alt="케이조선"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/sk오션플랜트.png" alt="SK오션플랜트"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/동부건설.png" alt="동부건설"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/대보건설.png" alt="대보건설"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/STX Construction CI.jpg" alt="STX건설"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/신성엔지니어링.png" alt="신성엔지니어링"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/경인양행.png" alt="경인양행"></div>
+                    <div class="logo-item"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/ECOSTAR_vektorel_logo.png" alt="ECOSTAR"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: 오시는 길 -->
+        <section class="directions-section">
+            <div class="container">
+                <div class="directions-header">
+                    <span class="section-label">Directions</span>
+                    <h2 class="section-headline">오시는 길</h2>
+                </div>
+                <div class="directions-grid">
+                    <div class="map-wrap">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3175.123456!2d126.8!3d37.35!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357b66c1a2345678%3A0xabcdef!2z6rK96riw64-EIOyEseyLnCDri6jsmpTqsr3sEb4g7IiY7Yq47HGw7IS47KO8IDIy!5e0!3m2!1sko!2skr!4v1234567890"
+                            allowfullscreen
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div class="directions-info">
+                        <div class="info-item">
+                            <div class="info-label">주소</div>
+                            <div class="info-value">경기도 안산시 단원구<br>엠티브이8로 22 (성곡동 798-9)</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">전화</div>
+                            <div class="info-value">031.434.6566~7</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">이메일</div>
+                            <div class="info-value">nbpkorea@nbpkorea.co.kr</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">대중교통</div>
+                            <div class="info-value">인천 2호선 가재울역 4번 출구<br>도보 약 10분</div>
+                        </div>
+                        <div class="info-note">
+                            사전 방문 예약을 통해 더욱 원활한 상담이 가능합니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: CTA -->
+        <section class="scene contact">
+            <div class="container contact-container">
+                <h2 class="huge-headline">문의하기</h2>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form">
+                        <input type="text" placeholder="성함">
+                        <input type="email" placeholder="이메일">
+                        <textarea placeholder="문의 내용"></textarea>
+                        <button type="submit">문의하기</button>
+                    </form>
+                    <div class="contact-info">
+                        <p>전화: 031-434-6566~7</p>
+                        <p>이메일: nbpkorea@nbpkorea.co.kr</p>
+                        <p style="margin-top:16px; font-size:14px; color:var(--color-steel-gray);">경기도 안산시 단원구 엠티브이8로 22</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="./about-page.js"></script>
+</body>
+
+</html>

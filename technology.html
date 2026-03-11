@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기술·R&D | NBP KOREA</title>
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        /* ─── PAGE HERO ─── */
+        .page-hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .page-hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/surporthero.png');
+            background-size: cover;
+            background-position: center;
+            transform-origin: center;
+        }
+
+        .page-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.1) 100%);
+        }
+
+        .page-hero-content {
+            position: relative;
+            z-index: 2;
+            padding-bottom: 100px;
+            width: 100%;
+        }
+
+        .page-hero-eyebrow {
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            margin-bottom: 20px;
+            opacity: 0;
+        }
+
+        .page-hero-headline {
+            font-size: clamp(40px, 5vw, 72px);
+            font-weight: 300;
+            color: #ffffff;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            opacity: 0;
+        }
+
+        .page-hero-sub {
+            margin-top: 24px;
+            font-size: 18px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.65);
+            opacity: 0;
+        }
+
+        /* ─── SECTION COMMON ─── */
+        .section-label {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .section-headline {
+            font-size: clamp(32px, 3.5vw, 52px);
+            font-weight: 300;
+            color: var(--color-charcoal-black);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        /* ─── CORE TECHNOLOGY ─── */
+        .tech-section {
+            background: var(--color-white);
+            padding: 160px 0;
+        }
+
+        .tech-intro {
+            margin-bottom: 100px;
+        }
+
+        .tech-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 120px;
+            opacity: 0;
+        }
+
+        .tech-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .tech-item.reverse {
+            direction: rtl;
+        }
+
+        .tech-item.reverse > * {
+            direction: ltr;
+        }
+
+        .tech-image {
+            overflow: hidden;
+            background: var(--color-off-white);
+        }
+
+        .tech-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            padding: 40px;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tech-item:hover .tech-image img {
+            transform: scale(1.03);
+        }
+
+        .tech-body {}
+
+        .tech-number {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            margin-bottom: 20px;
+        }
+
+        .tech-title {
+            font-size: clamp(24px, 2.5vw, 36px);
+            font-weight: 300;
+            color: var(--color-charcoal-black);
+            line-height: 1.3;
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+        }
+
+        .tech-desc {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            line-height: 1.85;
+            margin-bottom: 36px;
+        }
+
+        /* 특장점 키워드 그리드 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--color-charcoal-black);
+        }
+
+        .feature-item::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--color-burner-orange);
+            flex-shrink: 0;
+        }
+
+        /* 적용 유형 (히터) */
+        .apply-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .apply-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--color-charcoal-black);
+            padding: 14px 20px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .apply-item-icon {
+            width: 6px;
+            height: 6px;
+            background: var(--color-burner-orange);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ─── PARTNERS ─── */
+        .partners-section {
+            background: var(--color-off-white);
+            padding: 160px 0;
+        }
+
+        .partners-header {
+            margin-bottom: 80px;
+        }
+
+        .partner-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .partner-card {
+            background: var(--color-white);
+            padding: 56px 48px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .partner-logo-wrap {
+            height: 56px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .partner-logo-wrap img {
+            max-height: 44px;
+            max-width: 180px;
+            width: auto;
+            object-fit: contain;
+            filter: grayscale(1);
+            transition: filter 0.3s;
+        }
+
+        .partner-card:hover .partner-logo-wrap img {
+            filter: grayscale(0);
+        }
+
+        .partner-name {
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--color-charcoal-black);
+            margin-bottom: 8px;
+        }
+
+        .partner-country {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-burner-orange);
+            margin-bottom: 20px;
+        }
+
+        .partner-desc {
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            line-height: 1.8;
+        }
+
+        .partner-since {
+            display: inline-block;
+            margin-top: 24px;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-charcoal-black);
+            border-top: 1px solid rgba(0,0,0,0.12);
+            padding-top: 20px;
+            width: 100%;
+        }
+
+        /* ─── AWARDS ─── */
+        .awards-section {
+            background: var(--color-white);
+            padding: 160px 0;
+        }
+
+        .awards-header {
+            margin-bottom: 80px;
+        }
+
+        /* 수상 */
+        .awards-label-sub {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-charcoal-black);
+            letter-spacing: 1px;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: 72px;
+        }
+
+        .award-card {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .award-img-wrap {
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            background: var(--color-off-white);
+            margin-bottom: 16px;
+        }
+
+        .award-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .award-card:hover .award-img-wrap img {
+            transform: scale(1.04);
+        }
+
+        .award-year {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--color-burner-orange);
+            margin-bottom: 6px;
+        }
+
+        .award-title {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--color-charcoal-black);
+            line-height: 1.5;
+        }
+
+        /* 인증 */
+        .cert-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .cert-item {
+            padding: 36px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-right: 1px solid rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .cert-item:last-child {
+            border-right: none;
+        }
+
+        .cert-name {
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--color-charcoal-black);
+        }
+
+        .cert-desc {
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            line-height: 1.6;
+        }
+
+        .cert-since {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--color-burner-orange);
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* ─── R&D CENTER ─── */
+        .rnd-section {
+            background: var(--color-off-white);
+            padding: 160px 0;
+        }
+
+        .rnd-header {
+            margin-bottom: 64px;
+        }
+
+        .rnd-sub {
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--color-steel-gray);
+            line-height: 1.8;
+            margin-top: 20px;
+            max-width: 600px;
+        }
+
+        .rnd-images {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .rnd-img-wrap {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: #d0d0d0;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .rnd-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .rnd-img-wrap:hover img {
+            transform: scale(1.04);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1200px) {
+            .awards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .tech-section,
+            .partners-section,
+            .awards-section,
+            .rnd-section {
+                padding: 100px 0;
+            }
+
+            .tech-item,
+            .tech-item.reverse {
+                grid-template-columns: 1fr;
+                direction: ltr;
+                gap: 40px;
+            }
+
+            .tech-item.reverse > * {
+                direction: ltr;
+            }
+
+            .partner-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .awards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cert-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .cert-item:nth-child(2) {
+                border-right: none;
+            }
+
+            .cert-item:nth-child(3) {
+                border-top: 1px solid rgba(0,0,0,0.1);
+            }
+
+            .cert-item:nth-child(4) {
+                border-top: 1px solid rgba(0,0,0,0.1);
+                border-right: none;
+            }
+
+            .rnd-images {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .awards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container container">
+            <a href="/" class="nav-logo"><img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/loogo(2).png" alt="NBP KOREA"></a>
+            <ul class="nav-links">
+                <li><a href="/projects.html">사업분야</a></li>
+                <li><a href="/products.html">제품/솔루션</a></li>
+                <li><a href="/technology.html" class="nav-active">기술·R&D</a></li>
+                <li><a href="/about.html">회사소개</a></li>
+                <li><a href="/contact.html">고객센터</a></li>
+            </ul>
+            <div class="nav-lang">
+                <button class="lang-btn active" data-lang="ko">KO</button> /
+                <button class="lang-btn" data-lang="en">EN</button> /
+                <button class="lang-btn" data-lang="ja">JA</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- SECTION 1: HERO -->
+        <section class="page-hero">
+            <div class="page-hero-bg"></div>
+            <div class="page-hero-overlay"></div>
+            <div class="page-hero-content container">
+                <p class="page-hero-eyebrow">기술·R&D</p>
+                <h1 class="page-hero-headline">혁신을 향한<br>끊임없는 도전</h1>
+                <p class="page-hero-sub">에너지 절감 설비 분야의 핵심 기술력을 연구합니다</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: 핵심 기술 -->
+        <section class="tech-section">
+            <div class="container">
+                <div class="tech-intro">
+                    <span class="section-label">Core Technology</span>
+                    <h2 class="section-headline">독자 개발한<br>핵심 연소 기술</h2>
+                </div>
+
+                <!-- 기술 1: 메탈 버너 -->
+                <div class="tech-item">
+                    <div class="tech-image">
+                        <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/metal burner1.png" alt="고효율 메탈 버너">
+                    </div>
+                    <div class="tech-body">
+                        <p class="tech-number">Technology 01</p>
+                        <h3 class="tech-title">혁신적인<br>고효율 메탈 버너</h3>
+                        <p class="tech-desc">
+                            내열 금속 섬유를 니트상으로 짜서 만든 신개념의 표면 연소 버너입니다. 섬유의 특성이 가미되어 다양한 형태로 버너 가공이 가능하며, 높은 효율과 컴팩트한 구조로 취급이 간편합니다.
+                        </p>
+                        <div class="feature-grid">
+                            <div class="feature-item">빠른 응답성</div>
+                            <div class="feature-item">NOx·CO 배출 저감</div>
+                            <div class="feature-item">컴팩트한 구조</div>
+                            <div class="feature-item">고온 상승 특성</div>
+                            <div class="feature-item">용량 증대 효과</div>
+                            <div class="feature-item">화염 안정성</div>
+                            <div class="feature-item">차압·유속 증대</div>
+                            <div class="feature-item">넓은 제어 범위</div>
+                            <div class="feature-item">재고 비용 절감</div>
+                            <div class="feature-item">선적 비용 절감</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 기술 2: 소형 메탈 히터 -->
+                <div class="tech-item reverse">
+                    <div class="tech-image">
+                        <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/smallmetalburner.png" alt="소형 메탈 히터">
+                    </div>
+                    <div class="tech-body">
+                        <p class="tech-number">Technology 02</p>
+                        <h3 class="tech-title">에너지 효율을<br>극대화하는 소형 메탈 히터</h3>
+                        <p class="tech-desc">
+                            기존 산업 현장의 전기히터 및 저효율 히터가 초래하는 에너지 비용 문제를 해결합니다. 가스식 고효율 메탈 히터를 독자 개발하여 열 효율을 극대화하고 에너지 비용을 획기적으로 절감합니다.
+                        </p>
+                        <div class="apply-list">
+                            <div class="apply-item">
+                                <div class="apply-item-icon"></div>
+                                스탠드형 난방용 — 대형 공간 난방에 최적화
+                            </div>
+                            <div class="apply-item">
+                                <div class="apply-item-icon"></div>
+                                스탠드형 산업용 — 이동식 설치로 유연한 배치
+                            </div>
+                            <div class="apply-item">
+                                <div class="apply-item-icon"></div>
+                                벽걸이형 산업용 — 공간 효율을 극대화한 고정형
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: 기술제휴 파트너 -->
+        <section class="partners-section">
+            <div class="container">
+                <div class="partners-header">
+                    <span class="section-label">Technology Partners</span>
+                    <h2 class="section-headline">글로벌 연소 기술<br>파트너십</h2>
+                </div>
+
+                <div class="partner-grid">
+                    <!-- MIDCO -->
+                    <div class="partner-card">
+                        <div class="partner-logo-wrap">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/midco로고.jpg" alt="MIDCO International">
+                        </div>
+                        <h3 class="partner-name">MIDCO International</h3>
+                        <p class="partner-country">United States</p>
+                        <p class="partner-desc">
+                            1940년 미국에서 설립된 저NOx 버너 기술의 선구자입니다. 산업용 고효율 버너 설계 및 제조 분야에서 80년 이상의 역사를 보유하고 있으며, NBP KOREA는 2007년부터 국내 독점 Agency로 협약을 맺고 있습니다.
+                        </p>
+                        <span class="partner-since">독점 Agency 협약 · 2007년~</span>
+                    </div>
+
+                    <!-- ECOSTAR -->
+                    <div class="partner-card">
+                        <div class="partner-logo-wrap">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/주요거래처/ECOSTAR_vektorel_logo.png" alt="ECOSTAR">
+                        </div>
+                        <h3 class="partner-name">ECOSTAR</h3>
+                        <p class="partner-country">Turkey</p>
+                        <p class="partner-desc">
+                            1967년 터키에서 설립된 연소 솔루션 전문 기업입니다. 산업용 버너 및 연소 시스템 분야에서 50년 이상의 기술력을 인정받고 있으며, NBP KOREA는 2013년부터 국내 독점 Agency로 협약을 맺고 있습니다.
+                        </p>
+                        <span class="partner-since">독점 Agency 협약 · 2013년~</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: 수상 및 인증 -->
+        <section class="awards-section">
+            <div class="container">
+                <div class="awards-header">
+                    <span class="section-label">Awards & Certifications</span>
+                    <h2 class="section-headline">기술력으로 인정받다</h2>
+                </div>
+
+                <!-- 수상 내역 -->
+                <p class="awards-label-sub">수상 내역</p>
+                <div class="awards-grid">
+                    <div class="award-card">
+                        <div class="award-img-wrap">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/reward-1/부총리겸교육부장관상_표창장(2021).png" alt="부총리겸 교육부장관 표창장">
+                        </div>
+                        <p class="award-year">2021</p>
+                        <p class="award-title">부총리겸 교육부장관 표창장</p>
+                    </div>
+                    <div class="award-card">
+                        <div class="award-img-wrap">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/reward-1/대한민국기술혁신대상(2016_머니투데이)1.png" alt="대한민국 기술혁신대상">
+                        </div>
+                        <p class="award-year">2016</p>
+                        <p class="award-title">대한민국 기술혁신대상</p>
+                    </div>
+                    <div class="award-card">
+                        <div class="award-img-wrap">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/reward-1/산업통상자원부장관상_산업기술대전(2016).jpg" alt="산업통상자원부장관상">
+                        </div>
+                        <p class="award-year">2016</p>
+                        <p class="award-title">산업통상자원부장관상<br>산업기술대전</p>
+                    </div>
+                    <div class="award-card">
+                        <div class="award-img-wrap">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/reward-1/산업통상자원부장관상_환경에너지대상(2014).jpg" alt="환경에너지대상 산업통상자원부장관상">
+                        </div>
+                        <p class="award-year">2014</p>
+                        <p class="award-title">환경에너지대상<br>산업통상자원부장관상</p>
+                    </div>
+                    <div class="award-card">
+                        <div class="award-img-wrap">
+                            <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/reward-1/기술표준원장상_산업기술대전(2009_직화식가스히터).png" alt="기술표준원장상">
+                        </div>
+                        <p class="award-year">2009</p>
+                        <p class="award-title">기술표준원장상<br>산업기술대전</p>
+                    </div>
+                </div>
+
+                <!-- 인증 -->
+                <p class="awards-label-sub">주요 인증</p>
+                <div class="cert-row">
+                    <div class="cert-item">
+                        <span class="cert-name">ISO 9001</span>
+                        <span class="cert-desc">품질경영시스템<br>Quality Management System</span>
+                        <span class="cert-since">2008년~</span>
+                    </div>
+                    <div class="cert-item">
+                        <span class="cert-name">ISO 14001</span>
+                        <span class="cert-desc">환경경영시스템<br>Environmental Management System</span>
+                        <span class="cert-since">2008년~</span>
+                    </div>
+                    <div class="cert-item">
+                        <span class="cert-name">CE Mark</span>
+                        <span class="cert-desc">유럽 적합성 인증<br>Conformité Européenne</span>
+                        <span class="cert-since">유럽 수출 기준 충족</span>
+                    </div>
+                    <div class="cert-item">
+                        <span class="cert-name">KS Mark</span>
+                        <span class="cert-desc">한국산업표준 인증<br>Korean Industrial Standards</span>
+                        <span class="cert-since">국내 품질 기준 충족</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: 기업부설연구소 -->
+        <section class="rnd-section">
+            <div class="container">
+                <div class="rnd-header">
+                    <span class="section-label">R&D Center</span>
+                    <h2 class="section-headline">KOITA 인증<br>기업부설연구소</h2>
+                    <p class="rnd-sub">2022년 한국산업기술진흥협회(KOITA) 기업부설연구소 설립 인증을 획득했습니다. 독자적인 연소·환경 기술 연구를 지속하며 에너지 효율과 환경 성능을 한 단계 높여가고 있습니다.</p>
+                </div>
+
+                <div class="rnd-images">
+                    <div class="rnd-img-wrap">
+                        <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/intro2.jpg" alt="연구소 시설">
+                    </div>
+                    <div class="rnd-img-wrap">
+                        <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/into3.jpg" alt="연구소 시설">
+                    </div>
+                    <div class="rnd-img-wrap">
+                        <img src="https://nbpkoreare.s3.ap-northeast-2.amazonaws.com/images/intro4.JPG" alt="연구소 시설">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: CTA -->
+        <section class="scene contact">
+            <div class="container contact-container">
+                <h2 class="huge-headline">기술 상담을 시작하세요</h2>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form">
+                        <input type="text" placeholder="성함">
+                        <input type="email" placeholder="이메일">
+                        <textarea placeholder="문의 내용"></textarea>
+                        <button type="submit">문의하기</button>
+                    </form>
+                    <div class="contact-info">
+                        <p>전화: 031-434-6566~7</p>
+                        <p>이메일: nbpkorea@nbpkorea.co.kr</p>
+                        <p style="margin-top: 16px; font-size: 14px; color: var(--color-steel-gray);">경기도 안산시 단원구 엠티브이8로 22</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="./technology-page.js"></script>
+</body>
+
+</html>
